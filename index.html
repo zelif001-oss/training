@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>筋トレ記録ノート</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ヘッダー -->
+        <header class="app-header">
+            <h1><i class="fa-solid fa-dumbbell"></i> 筋トレ記録ノート</h1>
+        </header>
+
+        <!-- 日付選択バー -->
+        <section class="date-bar">
+            <button id="prevDateBtn" class="btn-date"><i class="fa-solid fa-chevron-left"></i> 前日</button>
+            <div class="date-input-wrapper">
+                <input type="date" id="currentDatePicker">
+                <span id="dateDisplay" class="date-text">2026年7月26日 (日)</span>
+            </div>
+            <button id="nextDateBtn" class="btn-date">翌日 <i class="fa-solid fa-chevron-right"></i></button>
+            <button id="todayBtn" class="btn-today">今日</button>
+        </section>
+
+        <!-- ボタン入力セクション -->
+        <section class="input-card">
+            <!-- 1. 種目選択 -->
+            <div class="input-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-list-check"></i> 種目</h2>
+                    <span id="lastRecordInfo" class="last-record-badge">前回記録なし</span>
+                </div>
+                <div class="button-grid machine-grid" id="machineBtnGrid">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+
+            <!-- 2. 重量選択 -->
+            <div class="input-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-weight-hanging"></i> 重量</h2>
+                    <span id="currentWeightDisplay" class="value-display">-- kg</span>
+                </div>
+                <div class="button-grid weight-grid" id="weightBtnGrid">
+                    <!-- JSで動的生成 (20~160kg) -->
+                </div>
+            </div>
+
+            <!-- 3. 回数選択 -->
+            <div class="input-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-rotate-right"></i> 回数</h2>
+                    <span id="currentRepsDisplay" class="value-display">-- 回</span>
+                </div>
+                <div class="button-grid reps-grid" id="repsBtnGrid">
+                    <!-- JSで動的生成 (3~20回) -->
+                </div>
+            </div>
+
+            <!-- 4. 一番下に登録ボタン -->
+            <div class="action-section">
+                <button id="addRecordBtn" class="btn-submit">
+                    <i class="fa-solid fa-plus-circle"></i> <span id="submitBtnText">この内容で登録する</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 記録表示セクション (表/テーブル形式) -->
+        <section class="records-card">
+            <div class="section-header table-header">
+                <h2><i class="fa-solid fa-table-list"></i> 本日の記録一覧</h2>
+                <span id="totalRecordsBadge" class="count-badge">0件</span>
+            </div>
+            
+            <div class="table-container">
+                <table class="records-table">
+                    <thead>
+                        <tr>
+                            <th>種目</th>
+                            <th>重量</th>
+                            <th>回数</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTableBody">
+                        <!-- JSで動的生成 -->
+                    </tbody>
+                </table>
+                <div id="emptyMessage" class="empty-message">
+                    <i class="fa-regular fa-clipboard"></i>
+                    <p>本日の記録はまだありません</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 保存/通知トースト -->
+        <div id="toast" class="toast">記録を追加しました</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
